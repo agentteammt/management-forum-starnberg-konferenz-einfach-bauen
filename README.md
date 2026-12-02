@@ -36,11 +36,13 @@ ProxyPassReverse /fachkonferenz-einfach-bauen/ https://<projekt>.vercel.app/fach
 - Nach dem Livegang: URL in die Sitemap, Indexierung in der Search Console beantragen.
 - Die URL nie ändern. Pro Ausgabe nur Jahreszahl in Title, og:title und Schema anpassen.
 
-## Tracking
-- Google Tag Manager **GTM-M6NMLGH** im `<head>`, vorher Consent Mode v2 (alles „denied“) und `dataLayer.push({ lp_id: 'LP_EinfachBauen' })`.
-- Kein separates GA4-Tag auf der Seite. GA4 läuft über den GTM-Container.
-- Alle Ereignisse heißen `lp_eb_…` (eigene Namen, getrennt von der Senioren-Seite `lp_sen_…`). Das Klick-Tracking über GTM wird nach dem Livegang eingerichtet.
-- Ereignisse: `lp_eb_cta_anmelden_header`, `_hero`, `_preis_oeffentlich`, `_preis_regulaer`, `_abschluss`, `_mobilesticky` · `lp_eb_pdf_hero`, `lp_eb_pdf_programm` · `lp_eb_programm_tab` · `lp_eb_scroll_25/50/75/90` · `lp_eb_engagement_30sek/60sek/2min` · `lp_eb_consent_granted` · Telefon/E-Mail-Klicks. Jedes Ereignis trägt `lp_id: 'LP_EinfachBauen'`.
+## Tracking (Stand 02.12.2026)
+- Google Tag Manager **GTM-M6NMLGH** im `<head>`, vorher Consent Mode v2 (alles „denied“) und `dataLayer.push({ lp_name: 'einfach_bauen', veranstaltung_id: '1987' })`.
+- Kein separates GA4-Tag auf der Seite. GA4 (G-YGX5MXG9TJ) und Google Ads laufen über den GTM-Ordner `LP_einfach_bauen`.
+- Buttons tragen `data-cta-position` (header, hero, themen, programm, preise, abschluss, faq, footer, mobile_sticky) und `data-cta-type` (anmelden, pdf, programm, kontakt). GTM liest die Attribute aus und sendet das GA4-Ereignis `lp_cta_click`. Neue Buttons nur über diese Attribute, GTM bleibt gleich.
+- Die Seite pusht `lp_consent_granted` (nach der Zustimmung), `lp_scroll` (percent 25/50/75/90) und `lp_engagement` (seconds 30/60/120).
+- Nie UTM-Parameter auf Links zu management-forum.de.
+- Details: `LP_einfach_bauen_GTM_Tracking-Plan.xlsx`.
 
 ## Sprungmarken (Google-Ads-Sitelinks)
 #themen · #besichtigungen · #fuer-wen · #programm · #referentinnen · #preise / #teilnahme · #anreise · #faq · #anmeldung

@@ -60,7 +60,7 @@
     @media (max-width:599px){br[data-br-desk]{display:none}}
     @media (max-width:767px){[data-abschluss-bg]{background-image:url(assets/bo-bau-forschungsquartier-bad-aibling-1400.webp)!important}}
     @media (max-width:599px){[data-tiles]{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px 14px!important}}
-    @media (max-width:479px){[data-header-cta]{font-size:15px!important;min-height:40px!important;padding:0 14px!important;gap:8px!important}a[data-cta-id]{white-space:normal!important;max-width:100%;text-align:center}[data-mobile-cta]>span{display:none!important}[data-mobile-cta]>a{flex:1 1 auto!important;justify-content:center}}
+    @media (max-width:479px){[data-header-cta]{font-size:15px!important;min-height:40px!important;padding:0 14px!important;gap:8px!important}a[data-cta-type="anmelden"],a[data-cta-type="pdf"]{white-space:normal!important;max-width:100%;text-align:center}[data-mobile-cta]>span{display:none!important}[data-mobile-cta]>a{flex:1 1 auto!important;justify-content:center}}
     @media (hover:none){[data-tile] img[data-zoom]{filter:grayscale(0)!important}}
     [data-tile]{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
     [data-tile]:hover,[data-tile]:focus-within{transform:translateY(-6px)}
@@ -87,10 +87,10 @@
     if (!window.__lpEbGTM) { window.__lpEbGTM = true;
     gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
     try { if (localStorage.getItem('mfs-consent') === 'granted') gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' }); } catch (e) {}
-    dataLayer.push({ lp_id: 'LP_EinfachBauen', lp_name: 'Fachkonferenz Einfach Bauen 2027' });
+    dataLayer.push({ lp_name: 'einfach_bauen', veranstaltung_id: '1987' });
     (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-M6NMLGH');
     }
-    window.lpEbConsentEvent = function () { if (window.__lpEbConsent) return; window.__lpEbConsent = true; dataLayer.push({ event: 'lp_eb_consent_granted', lp_id: 'LP_EinfachBauen' }); };
+    window.lpEbConsentEvent = function () { if (window.__lpEbConsent) return; window.__lpEbConsent = true; dataLayer.push({ event: 'lp_consent_granted', lp_name: 'einfach_bauen' }); };
     try { if (localStorage.getItem('mfs-consent') === 'granted') window.lpEbConsentEvent(); } catch (e) {}
   </script>
   <template id="__bundler_thumbnail"><svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="400" fill="#2A363E"></rect><rect x="120" y="120" width="160" height="160" rx="16" fill="#b85c1a"></rect><text x="200" y="222" text-anchor="middle" font-family="Roboto,Arial,sans-serif" font-size="72" font-weight="700" fill="#fff">EB</text></svg></template>
@@ -115,7 +115,7 @@
       <a href="#preise" style="font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#2A363E;text-decoration:none;padding:10px 0;white-space:nowrap" style-hover="color:#38715F">Preise</a>
       <a href="#anreise" style="font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#2A363E;text-decoration:none;padding:10px 0;white-space:nowrap" style-hover="color:#38715F">Anreise</a>
     </nav>
-    <a href="https://www.management-forum.de/anmelden/einfach-bauen-1987/" data-cta-id="header" data-header-cta="" onClick="{{ trackCta }}" style="display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 clamp(16px,2vw,24px);border-radius:10px;background:linear-gradient(90deg,#38715F,#299871);color:#fff;font-size:18px;font-weight:700;text-decoration:none;white-space:nowrap;flex:none" style-hover="background:linear-gradient(90deg,#38715F,#44AC88)">Jetzt anmelden<svg width="18" height="12" aria-hidden="true" style="display:block;flex:none"><path d="M0 0l9.5 6L0 12z" fill="#DBEFE8"></path><path d="M7 0l9.5 6L7 12z" fill="#fff"></path></svg></a>
+    <a href="https://www.management-forum.de/anmelden/einfach-bauen-1987/" data-cta-position="header" data-cta-type="anmelden" data-header-cta="" style="display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 clamp(16px,2vw,24px);border-radius:10px;background:linear-gradient(90deg,#38715F,#299871);color:#fff;font-size:18px;font-weight:700;text-decoration:none;white-space:nowrap;flex:none" style-hover="background:linear-gradient(90deg,#38715F,#44AC88)">Jetzt anmelden<svg width="18" height="12" aria-hidden="true" style="display:block;flex:none"><path d="M0 0l9.5 6L0 12z" fill="#DBEFE8"></path><path d="M7 0l9.5 6L7 12z" fill="#fff"></path></svg></a>
   </div>
 </header>
 
@@ -143,13 +143,13 @@
       </ul>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px">
         <sc-if value="{{ heroCtaWhite }}" hint-placeholder-val="{{ true }}">
-          <a href="https://www.management-forum.de/anmelden/einfach-bauen-1987/" data-cta-id="hero" onClick="{{ trackCta }}" style="display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 28px;border-radius:10px;background:#fff;color:#2A363E;font-size:18px;font-weight:700;text-decoration:none;white-space:nowrap" style-hover="background:#DBEFE8">Jetzt anmelden<svg width="20" height="14" aria-hidden="true" style="display:block;flex:none"><path d="M0 0l11 7-11 7z" fill="#44AC88"></path><path d="M8 0l11 7-11 7z" fill="#299871"></path></svg></a>
+          <a href="https://www.management-forum.de/anmelden/einfach-bauen-1987/" data-cta-position="hero" data-cta-type="anmelden" style="display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 28px;border-radius:10px;background:#fff;color:#2A363E;font-size:18px;font-weight:700;text-decoration:none;white-space:nowrap" style-hover="background:#DBEFE8">Jetzt anmelden<svg width="20" height="14" aria-hidden="true" style="display:block;flex:none"><path d="M0 0l11 7-11 7z" fill="#44AC88"></path><path d="M8 0l11 7-11 7z" fill="#299871"></path></svg></a>
         </sc-if>
         <sc-if value="{{ heroCtaGradient }}" hint-placeholder-val="{{ false }}">
-          <a href="https://www.management-forum.de/anmelden/einfach-bauen-1987/" data-cta-id="hero" onClick="{{ trackCta }}" style="display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 28px;border-radius:10px;background:linear-gradient(90deg,#38715F,#299871);color:#fff;font-size:18px;font-weight:700;text-decoration:none;white-space:nowrap" style-hover="background:linear-gradient(90deg,#38715F,#44AC88)">Jetzt anmelden<svg width="20" height="14" aria-hidden="true" style="display:block;flex:none"><path d="M0 0l11 7-11 7z" fill="#DBEFE8"></path><path d="M8 0l11 7-11 7z" fill="#fff"></path></svg></a>
+          <a href="https://www.management-forum.de/anmelden/einfach-bauen-1987/" data-cta-position="hero" data-cta-type="anmelden" style="display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 28px;border-radius:10px;background:linear-gradient(90deg,#38715F,#299871);color:#fff;font-size:18px;font-weight:700;text-decoration:none;white-space:nowrap" style-hover="background:linear-gradient(90deg,#38715F,#44AC88)">Jetzt anmelden<svg width="20" height="14" aria-hidden="true" style="display:block;flex:none"><path d="M0 0l11 7-11 7z" fill="#DBEFE8"></path><path d="M8 0l11 7-11 7z" fill="#fff"></path></svg></a>
         </sc-if>
         <sc-if value="{{ hasPdf }}" hint-placeholder-val="{{ false }}">
-          <a data-btn-fill="" href="https://www.management-forum.de/fileadmin/user_upload/bilder/veranstaltungen/fachkonferenz_einfach_bauen__schnell._kostenguenstig._ressourcenschonend_01.pdf" data-cta-id="pdf_hero" target="_blank" rel="noopener" aria-label="Programm als PDF (öffnet in neuem Tab)" onClick="{{ trackCta }}" style="--fill:#fff;--ink:#2A363E;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border-radius:10px;border:1px solid rgba(255,255,255,.75);color:#fff;font-size:18px;font-weight:700;text-decoration:none;white-space:nowrap">Programm als PDF</a>
+          <a data-btn-fill="" href="https://www.management-forum.de/fileadmin/user_upload/bilder/veranstaltungen/fachkonferenz_einfach_bauen__schnell._kostenguenstig._ressourcenschonend_01.pdf" data-cta-position="hero" data-cta-type="pdf" target="_blank" rel="noopener" aria-label="Programm als PDF (öffnet in neuem Tab)" style="--fill:#fff;--ink:#2A363E;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border-radius:10px;border:1px solid rgba(255,255,255,.75);color:#fff;font-size:18px;font-weight:700;text-decoration:none;white-space:nowrap">Programm als PDF</a>
         </sc-if>
       </div>
     </div>
@@ -214,7 +214,7 @@
           <h3 style="font-size:clamp(1.5rem,1.1rem + 1.4vw,2.25rem);font-weight:700;line-height:1.15;letter-spacing:-.01em;color:#2A363E">Baukosten wirksam senken</h3>
           <p style="font-size:1.0625rem;font-weight:600;color:#b85c1a;line-height:1.4">Einfache Konstruktionen und robuste Lösungen</p>
           <p style="font-size:1.0625rem;line-height:1.6;color:#2A363E;max-width:58ch">Wege zur Kostenreduzierung und der Regelstandard aus Schleswig-Holstein: kein Normbruch, sondern kluge Planung.</p>
-          <a href="#prog-walberg" style="display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:.9375rem;font-weight:700;color:#38715F;text-decoration:none" style-hover="text-decoration:underline">Zum Programmpunkt<svg width="16" height="11" aria-hidden="true" style="display:block;flex:none"><path d="M0 0l8.5 5.5L0 11z" fill="#44AC88"></path><path d="M6 0l8.5 5.5L6 11z" fill="#299871"></path></svg></a>
+          <a data-cta-position="themen" data-cta-type="programm" href="#prog-walberg" style="display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:.9375rem;font-weight:700;color:#38715F;text-decoration:none" style-hover="text-decoration:underline">Zum Programmpunkt<svg width="16" height="11" aria-hidden="true" style="display:block;flex:none"><path d="M0 0l8.5 5.5L0 11z" fill="#44AC88"></path><path d="M6 0l8.5 5.5L6 11z" fill="#299871"></path></svg></a>
         </div>
       </li>
       <li data-topic="" style="position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2vw,28px);padding:clamp(32px,4vw,48px) 0 clamp(32px,4vw,48px) clamp(20px,2.4vw,32px);border-top:1px solid rgba(42,54,62,.16);transition:opacity .5s cubic-bezier(.2,.7,.2,1)">
@@ -227,7 +227,7 @@
           <h3 style="font-size:clamp(1.5rem,1.1rem + 1.4vw,2.25rem);font-weight:700;line-height:1.15;letter-spacing:-.01em;color:#2A363E">Technik auf das Wesentliche reduzieren</h3>
           <p style="font-size:1.0625rem;font-weight:600;color:#b85c1a;line-height:1.4">Low-Tech-Konzepte für wirtschaftliche Planung, Bau und Betrieb</p>
           <p style="font-size:1.0625rem;line-height:1.6;color:#2A363E;max-width:58ch">Weniger Komplexität in der TGA, Erkenntnisse aus dem HH-Standard und Prozesse in Planung und Umsetzung.</p>
-          <a href="#prog-endres" style="display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:.9375rem;font-weight:700;color:#38715F;text-decoration:none" style-hover="text-decoration:underline">Zum Programmpunkt<svg width="16" height="11" aria-hidden="true" style="display:block;flex:none"><path d="M0 0l8.5 5.5L0 11z" fill="#44AC88"></path><path d="M6 0l8.5 5.5L6 11z" fill="#299871"></path></svg></a>
+          <a data-cta-position="themen" data-cta-type="programm" href="#prog-endres" style="display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:.9375rem;font-weight:700;color:#38715F;text-decoration:none" style-hover="text-decoration:underline">Zum Programmpunkt<svg width="16" height="11" aria-hidden="true" style="display:block;flex:none"><path d="M0 0l8.5 5.5L0 11z" fill="#44AC88"></path><path d="M6 0l8.5 5.5L6 11z" fill="#299871"></path></svg></a>
         </div>
       </li>
       <li data-topic="" style="position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2vw,28px);padding:clamp(32px,4vw,48px) 0 clamp(32px,4vw,48px) clamp(20px,2.4vw,32px);border-top:1px solid rgba(42,54,62,.16);transition:opacity .5s cubic-bezier(.2,.7,.2,1)">
@@ -240,7 +240,7 @@
           <h3 style="font-size:clamp(1.5rem,1.1rem + 1.4vw,2.25rem);font-weight:700;line-height:1.15;letter-spacing:-.01em;color:#2A363E">Nachhaltig und wirtschaftlich bauen</h3>
           <p style="font-size:1.0625rem;font-weight:600;color:#b85c1a;line-height:1.4">Lebenszykluskosten senken ohne Einbußen bei der Qualität</p>
           <p style="font-size:1.0625rem;line-height:1.6;color:#2A363E;max-width:58ch">Systemisches und serielles Bauen: vom Prototyp zur Serie, am Beispiel von HOLZ 6 und großformatigen Infrastrukturüberbauungen.</p>
-          <a href="#prog-ernst" style="display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:.9375rem;font-weight:700;color:#38715F;text-decoration:none" style-hover="text-decoration:underline">Zum Programmpunkt<svg width="16" height="11" aria-hidden="true" style="display:block;flex:none"><path d="M0 0l8.5 5.5L0 11z" fill="#44AC88"></path><path d="M6 0l8.5 5.5L6 11z" fill="#299871"></path></svg></a>
+          <a data-cta-position="themen" data-cta-type="programm" href="#prog-ernst" style="display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:.9375rem;font-weight:700;color:#38715F;text-decoration:none" style-hover="text-decoration:underline">Zum Programmpunkt<svg width="16" height="11" aria-hidden="true" style="display:block;flex:none"><path d="M0 0l8.5 5.5L0 11z" fill="#44AC88"></path><path d="M6 0l8.5 5.5L6 11z" fill="#299871"></path></svg></a>
         </div>
       </li>
       <li data-topic="" style="position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2vw,28px);padding:clamp(32px,4vw,48px) 0 clamp(32px,4vw,48px) clamp(20px,2.4vw,32px);border-top:1px solid rgba(42,54,62,.16);transition:opacity .5s cubic-bezier(.2,.7,.2,1)">
@@ -253,7 +253,7 @@
           <h3 style="font-size:clamp(1.5rem,1.1rem + 1.4vw,2.25rem);font-weight:700;line-height:1.15;letter-spacing:-.01em;color:#2A363E">Gebäudetyp E</h3>
           <p style="font-size:1.0625rem;font-weight:600;color:#b85c1a;line-height:1.4">Einfach auch für Nutzer</p>
           <p style="font-size:1.0625rem;line-height:1.6;color:#2A363E;max-width:58ch">Gebäudetyp E – einfach oder experimentell: was der Staat als Bauherr vormacht und welche Praxisbeispiele es in Bayern gibt.</p>
-          <a href="#prog-glossner" style="display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:.9375rem;font-weight:700;color:#38715F;text-decoration:none" style-hover="text-decoration:underline">Zum Programmpunkt<svg width="16" height="11" aria-hidden="true" style="display:block;flex:none"><path d="M0 0l8.5 5.5L0 11z" fill="#44AC88"></path><path d="M6 0l8.5 5.5L6 11z" fill="#299871"></path></svg></a>
+          <a data-cta-position="themen" data-cta-type="programm" href="#prog-glossner" style="display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:.9375rem;font-weight:700;color:#38715F;text-decoration:none" style-hover="text-decoration:underline">Zum Programmpunkt<svg width="16" height="11" aria-hidden="true" style="display:block;flex:none"><path d="M0 0l8.5 5.5L0 11z" fill="#44AC88"></path><path d="M6 0l8.5 5.5L6 11z" fill="#299871"></path></svg></a>
         </div>
       </li>
       <li data-topic="" style="position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2vw,28px);padding:clamp(32px,4vw,48px) 0 clamp(32px,4vw,48px) clamp(20px,2.4vw,32px);border-top:1px solid rgba(42,54,62,.16);transition:opacity .5s cubic-bezier(.2,.7,.2,1)">
@@ -267,7 +267,7 @@
           <p style="font-size:1.0625rem;font-weight:600;color:#b85c1a;line-height:1.4">Bezahlbar, robust und zukunftsfähig</p>
           <p style="font-size:1.0625rem;line-height:1.6;color:#2A363E;max-width:58ch">Ansprüche evaluieren, Qualität steigern, Kosten reduzieren: Projektbeispiele aus Mannheim, Konstanz und Berlin.</p>
           <p style="font-size:.9375rem;line-height:1.5;color:#2A363E;max-width:58ch">Sie planen Umbau und Sanierung? Mehr dazu auf unserer <a href="https://www.management-forum.de/events/fachkonferenz-bauen-im-bestand/" style="color:#38715F;font-weight:600" style-hover="color:#299871">Fachkonferenz „Bauen im Bestand“</a>.</p>
-          <a href="#prog-hartmann" style="display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:.9375rem;font-weight:700;color:#38715F;text-decoration:none" style-hover="text-decoration:underline">Zum Programmpunkt<svg width="16" height="11" aria-hidden="true" style="display:block;flex:none"><path d="M0 0l8.5 5.5L0 11z" fill="#44AC88"></path><path d="M6 0l8.5 5.5L6 11z" fill="#299871"></path></svg></a>
+          <a data-cta-position="themen" data-cta-type="programm" href="#prog-hartmann" style="display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:.9375rem;font-weight:700;color:#38715F;text-decoration:none" style-hover="text-decoration:underline">Zum Programmpunkt<svg width="16" height="11" aria-hidden="true" style="display:block;flex:none"><path d="M0 0l8.5 5.5L0 11z" fill="#44AC88"></path><path d="M6 0l8.5 5.5L6 11z" fill="#299871"></path></svg></a>
         </div>
       </li>
     </ol>
@@ -408,12 +408,12 @@
       <div role="tablist" aria-label="Programmtage" data-tablist="" style="position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:4px;border-radius:18px;border:1px solid rgba(42,54,62,.18);background:#fff">
         <span data-tab-ind="" aria-hidden="true" style="position:absolute;top:0;left:0;width:0;height:0;border-radius:14px;background:linear-gradient(90deg,#38715F,#299871);box-shadow:0 8px 20px rgba(41,152,113,.28);transition:transform .45s cubic-bezier(.65,0,.35,1),width .45s cubic-bezier(.65,0,.35,1),height .45s cubic-bezier(.65,0,.35,1)"></span>
         <sc-if value="{{ day1 }}" hint-placeholder-val="{{ true }}">
-          <button type="button" role="tab" data-tab="1" aria-selected="true" aria-controls="programm-panel" style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:54px;padding:10px 24px;border-radius:14px;border:0;background:transparent;color:#fff;font-family:inherit;text-align:left;cursor:default"><span style="font-size:.6875rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#fff;transition:color .3s ease">Tag 1</span><span style="font-size:1rem;font-weight:700;line-height:1.3">Donnerstag, 18. Februar 2027 · Konferenz</span></button>
-          <button type="button" role="tab" data-tab="2" aria-selected="false" aria-controls="programm-panel" onClick="{{ showDay2 }}" style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:54px;padding:10px 24px;border-radius:14px;border:0;background:transparent;color:#2A363E;font-family:inherit;text-align:left;cursor:pointer" style-hover="color:#38715F"><span style="font-size:.6875rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#38715F;transition:color .3s ease">Tag 2</span><span style="font-size:1rem;font-weight:700;line-height:1.3">Freitag, 19. Februar 2027 · Besichtigung &amp; Vorträge</span></button>
+          <button type="button" role="tab" data-cta-position="programm" data-cta-type="programm" data-tab="1" aria-selected="true" aria-controls="programm-panel" style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:54px;padding:10px 24px;border-radius:14px;border:0;background:transparent;color:#fff;font-family:inherit;text-align:left;cursor:default"><span style="font-size:.6875rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#fff;transition:color .3s ease">Tag 1</span><span style="font-size:1rem;font-weight:700;line-height:1.3">Donnerstag, 18. Februar 2027 · Konferenz</span></button>
+          <button type="button" role="tab" data-cta-position="programm" data-cta-type="programm" data-tab="2" aria-selected="false" aria-controls="programm-panel" onClick="{{ showDay2 }}" style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:54px;padding:10px 24px;border-radius:14px;border:0;background:transparent;color:#2A363E;font-family:inherit;text-align:left;cursor:pointer" style-hover="color:#38715F"><span style="font-size:.6875rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#38715F;transition:color .3s ease">Tag 2</span><span style="font-size:1rem;font-weight:700;line-height:1.3">Freitag, 19. Februar 2027 · Besichtigung &amp; Vorträge</span></button>
         </sc-if>
         <sc-if value="{{ day2 }}" hint-placeholder-val="{{ false }}">
-          <button type="button" role="tab" data-tab="1" aria-selected="false" aria-controls="programm-panel" onClick="{{ showDay1 }}" style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:54px;padding:10px 24px;border-radius:14px;border:0;background:transparent;color:#2A363E;font-family:inherit;text-align:left;cursor:pointer" style-hover="color:#38715F"><span style="font-size:.6875rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#38715F;transition:color .3s ease">Tag 1</span><span style="font-size:1rem;font-weight:700;line-height:1.3">Donnerstag, 18. Februar 2027 · Konferenz</span></button>
-          <button type="button" role="tab" data-tab="2" aria-selected="true" aria-controls="programm-panel" style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:54px;padding:10px 24px;border-radius:14px;border:0;background:transparent;color:#fff;font-family:inherit;text-align:left;cursor:default"><span style="font-size:.6875rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#fff;transition:color .3s ease">Tag 2</span><span style="font-size:1rem;font-weight:700;line-height:1.3">Freitag, 19. Februar 2027 · Besichtigung &amp; Vorträge</span></button>
+          <button type="button" role="tab" data-cta-position="programm" data-cta-type="programm" data-tab="1" aria-selected="false" aria-controls="programm-panel" onClick="{{ showDay1 }}" style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:54px;padding:10px 24px;border-radius:14px;border:0;background:transparent;color:#2A363E;font-family:inherit;text-align:left;cursor:pointer" style-hover="color:#38715F"><span style="font-size:.6875rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#38715F;transition:color .3s ease">Tag 1</span><span style="font-size:1rem;font-weight:700;line-height:1.3">Donnerstag, 18. Februar 2027 · Konferenz</span></button>
+          <button type="button" role="tab" data-cta-position="programm" data-cta-type="programm" data-tab="2" aria-selected="true" aria-controls="programm-panel" style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:54px;padding:10px 24px;border-radius:14px;border:0;background:transparent;color:#fff;font-family:inherit;text-align:left;cursor:default"><span style="font-size:.6875rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#fff;transition:color .3s ease">Tag 2</span><span style="font-size:1rem;font-weight:700;line-height:1.3">Freitag, 19. Februar 2027 · Besichtigung &amp; Vorträge</span></button>
         </sc-if>
       </div>
       </div>
@@ -456,7 +456,7 @@
         </sc-for>
       </ol>
       <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 16px;margin-top:40px">
-        <sc-if value="{{ hasPdf }}" hint-placeholder-val="{{ false }}"><a data-btn-fill="" href="https://www.management-forum.de/fileadmin/user_upload/bilder/veranstaltungen/fachkonferenz_einfach_bauen__schnell._kostenguenstig._ressourcenschonend_01.pdf" data-cta-id="pdf_programm" target="_blank" rel="noopener" aria-label="Programm als PDF (öffnet in neuem Tab)" onClick="{{ trackCta }}" style="--fill:#2A363E;--ink:#fff;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border-radius:10px;border:1px solid #2A363E;color:#2A363E;font-size:18px;font-weight:700;text-decoration:none;white-space:nowrap">Programm als PDF</a></sc-if>
+        <sc-if value="{{ hasPdf }}" hint-placeholder-val="{{ false }}"><a data-btn-fill="" href="https://www.management-forum.de/fileadmin/user_upload/bilder/veranstaltungen/fachkonferenz_einfach_bauen__schnell._kostenguenstig._ressourcenschonend_01.pdf" data-cta-position="programm" data-cta-type="pdf" target="_blank" rel="noopener" aria-label="Programm als PDF (öffnet in neuem Tab)" style="--fill:#2A363E;--ink:#fff;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border-radius:10px;border:1px solid #2A363E;color:#2A363E;font-size:18px;font-weight:700;text-decoration:none;white-space:nowrap">Programm als PDF</a></sc-if>
       </div>
     </div>
   </div>
@@ -544,7 +544,7 @@
           <li style="display:flex;gap:10px;align-items:flex-start;text-align:left"><svg width="20" height="20" aria-hidden="true" fill="none" stroke="#44AC88" style="display:block;flex:none;margin-top:2px;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round"><circle cx="10" cy="10" r="8.5"></circle><path d="M6 10.5l2.7 2.7 5.3-6"></path></svg>Getränke, Kaffeepausen und Mittagessen</li>
           <li style="display:flex;gap:10px;align-items:flex-start;text-align:left"><svg width="20" height="20" aria-hidden="true" fill="none" stroke="#44AC88" style="display:block;flex:none;margin-top:2px;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round"><circle cx="10" cy="10" r="8.5"></circle><path d="M6 10.5l2.7 2.7 5.3-6"></path></svg>Get-together</li>
         </ul>
-        <a href="https://www.management-forum.de/anmelden/einfach-bauen-1987/" data-cta-id="preis_oeffentlich_945" data-price-tier="oeffentlich_945" onClick="{{ trackCta }}" style="margin-top:auto;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 28px;border-radius:10px;background:linear-gradient(90deg,#38715F,#299871);color:#fff;font-size:18px;font-weight:700;text-decoration:none;text-align:center" style-hover="background:linear-gradient(90deg,#38715F,#44AC88)">Zum Sonderpreis anmelden<svg width="20" height="14" aria-hidden="true" style="display:block;flex:none"><path d="M0 0l11 7-11 7z" fill="#DBEFE8"></path><path d="M8 0l11 7-11 7z" fill="#fff"></path></svg></a>
+        <a href="https://www.management-forum.de/anmelden/einfach-bauen-1987/" data-cta-position="preise" data-cta-type="anmelden" data-price-tier="oeffentlich_945" style="margin-top:auto;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 28px;border-radius:10px;background:linear-gradient(90deg,#38715F,#299871);color:#fff;font-size:18px;font-weight:700;text-decoration:none;text-align:center" style-hover="background:linear-gradient(90deg,#38715F,#44AC88)">Zum Sonderpreis anmelden<svg width="20" height="14" aria-hidden="true" style="display:block;flex:none"><path d="M0 0l11 7-11 7z" fill="#DBEFE8"></path><path d="M8 0l11 7-11 7z" fill="#fff"></path></svg></a>
       </article>
       <article data-stagger-item="" style="position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:clamp(28px,3vw,40px);background:rgba(42,54,62,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #b85c1a;border-radius:24px;color:#fff">
         <span aria-hidden="true" style="display:block;height:28px"></span>
@@ -558,7 +558,7 @@
           <li style="display:flex;gap:10px;align-items:flex-start;text-align:left"><svg width="20" height="20" aria-hidden="true" fill="none" stroke="#44AC88" style="display:block;flex:none;margin-top:2px;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round"><circle cx="10" cy="10" r="8.5"></circle><path d="M6 10.5l2.7 2.7 5.3-6"></path></svg>Getränke, Kaffeepausen und Mittagessen</li>
           <li style="display:flex;gap:10px;align-items:flex-start;text-align:left"><svg width="20" height="20" aria-hidden="true" fill="none" stroke="#44AC88" style="display:block;flex:none;margin-top:2px;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round"><circle cx="10" cy="10" r="8.5"></circle><path d="M6 10.5l2.7 2.7 5.3-6"></path></svg>Get-together</li>
         </ul>
-        <a href="https://www.management-forum.de/anmelden/einfach-bauen-1987/" data-cta-id="preis_regulaer_1495" data-price-tier="regulaer_1495" onClick="{{ trackCta }}" style="margin-top:auto;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 28px;border-radius:10px;background:linear-gradient(90deg,#38715F,#299871);color:#fff;font-size:18px;font-weight:700;text-decoration:none;text-align:center" style-hover="background:linear-gradient(90deg,#38715F,#44AC88)">Jetzt anmelden<svg width="20" height="14" aria-hidden="true" style="display:block;flex:none"><path d="M0 0l11 7-11 7z" fill="#DBEFE8"></path><path d="M8 0l11 7-11 7z" fill="#fff"></path></svg></a>
+        <a href="https://www.management-forum.de/anmelden/einfach-bauen-1987/" data-cta-position="preise" data-cta-type="anmelden" data-price-tier="regulaer_1495" style="margin-top:auto;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 28px;border-radius:10px;background:linear-gradient(90deg,#38715F,#299871);color:#fff;font-size:18px;font-weight:700;text-decoration:none;text-align:center" style-hover="background:linear-gradient(90deg,#38715F,#44AC88)">Jetzt anmelden<svg width="20" height="14" aria-hidden="true" style="display:block;flex:none"><path d="M0 0l11 7-11 7z" fill="#DBEFE8"></path><path d="M8 0l11 7-11 7z" fill="#fff"></path></svg></a>
       </article>
     </div>
     <div data-reveal="" style="max-width:960px;margin:24px auto 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px">
@@ -666,7 +666,7 @@
       <div data-reveal="" style="max-width:840px;display:flex;flex-direction:column;align-items:flex-start;gap:24px">
         <h2 style="font-size:clamp(2rem,1.3rem + 3vw,3.75rem);font-weight:700;line-height:1.05;letter-spacing:-.015em">Gestalten Sie den Wohnungsbau von morgen mit.</h2>
         <p style="font-size:clamp(1.125rem,1rem + .6vw,1.375rem);font-weight:300;line-height:1.5;max-width:640px">18.–19. Februar 2027 im B&amp;O Parkhotel Bad Aibling. Zwei Tage Praxiswissen, drei Bauweisen live, ein Netzwerk, das bleibt.</p>
-        <a href="https://www.management-forum.de/anmelden/einfach-bauen-1987/" data-cta-id="abschluss" onClick="{{ trackCta }}" style="display:inline-flex;align-items:center;gap:14px;min-height:60px;padding:0 34px;border-radius:10px;background:#fff;color:#2A363E;font-size:20px;font-weight:700;text-decoration:none;white-space:nowrap;margin-top:8px" style-hover="background:#DBEFE8">Jetzt anmelden<svg width="20" height="14" aria-hidden="true" style="display:block;flex:none"><path d="M0 0l11 7-11 7z" fill="#44AC88"></path><path d="M8 0l11 7-11 7z" fill="#299871"></path></svg></a>
+        <a href="https://www.management-forum.de/anmelden/einfach-bauen-1987/" data-cta-position="abschluss" data-cta-type="anmelden" style="display:inline-flex;align-items:center;gap:14px;min-height:60px;padding:0 34px;border-radius:10px;background:#fff;color:#2A363E;font-size:20px;font-weight:700;text-decoration:none;white-space:nowrap;margin-top:8px" style-hover="background:#DBEFE8">Jetzt anmelden<svg width="20" height="14" aria-hidden="true" style="display:block;flex:none"><path d="M0 0l11 7-11 7z" fill="#44AC88"></path><path d="M8 0l11 7-11 7z" fill="#299871"></path></svg></a>
       </div>
     </div>
   </div>
@@ -679,11 +679,11 @@
           <h3 style="font-size:1.375rem;font-weight:700;line-height:1.25">Elke Wiedmaier</h3>
           <p style="font-size:1rem;font-weight:600;color:#38715F;line-height:1.4">Gesellschafterin und Gründerin</p>
           <p style="font-size:1.0625rem;line-height:1.6">Ihre Ansprechpartnerin für Konzeption und Programm.</p>
-          <p style="font-size:1rem;line-height:1.6"><a href="tel:+498151271910" style="color:#38715F;font-weight:600;text-decoration:none" style-hover="text-decoration:underline">+49 8151 2719-10</a> · <a href="mailto:elke.wiedmaier@management-forum.de" style="color:#38715F;font-weight:600;text-decoration:none;overflow-wrap:anywhere" style-hover="text-decoration:underline">elke.wiedmaier@management-forum.de</a></p>
+          <p style="font-size:1rem;line-height:1.6"><a data-cta-position="abschluss" data-cta-type="kontakt" href="tel:+498151271910" style="color:#38715F;font-weight:600;text-decoration:none" style-hover="text-decoration:underline">+49 8151 2719-10</a> · <a data-cta-position="abschluss" data-cta-type="kontakt" href="mailto:elke.wiedmaier@management-forum.de" style="color:#38715F;font-weight:600;text-decoration:none;overflow-wrap:anywhere" style-hover="text-decoration:underline">elke.wiedmaier@management-forum.de</a></p>
         </div>
       </div>
-      <p style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:.9375rem;line-height:1.5"><img loading="lazy" decoding="async" src="assets/portraits/angela-leinsle.jpg" width="200" height="200" alt="Porträt Angela Leinsle" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none"><span>Organisation: Angela Leinsle, <a href="tel:+498151271924" style="color:#38715F;font-weight:600;text-decoration:none" style-hover="text-decoration:underline">+49 8151 2719-24</a></span></p>
-      <p style="font-size:.9375rem;line-height:1.5">Fragen: Christiane Schraml, <a href="tel:+498151271913" style="color:#38715F;font-weight:600;text-decoration:none" style-hover="text-decoration:underline">+49 8151 2719-13</a> · Zentrale <a href="tel:+49815127190" style="color:#38715F;font-weight:600;text-decoration:none" style-hover="text-decoration:underline">+49 8151 2719-0</a>, <a href="mailto:info@management-forum.de" style="color:#38715F;font-weight:600;text-decoration:none" style-hover="text-decoration:underline">info@management-forum.de</a></p>
+      <p style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:.9375rem;line-height:1.5"><img loading="lazy" decoding="async" src="assets/portraits/angela-leinsle.jpg" width="200" height="200" alt="Porträt Angela Leinsle" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none"><span>Organisation: Angela Leinsle, <a data-cta-position="abschluss" data-cta-type="kontakt" href="tel:+498151271924" style="color:#38715F;font-weight:600;text-decoration:none" style-hover="text-decoration:underline">+49 8151 2719-24</a></span></p>
+      <p style="font-size:.9375rem;line-height:1.5">Fragen: Christiane Schraml, <a data-cta-position="abschluss" data-cta-type="kontakt" href="tel:+498151271913" style="color:#38715F;font-weight:600;text-decoration:none" style-hover="text-decoration:underline">+49 8151 2719-13</a> · Zentrale <a data-cta-position="abschluss" data-cta-type="kontakt" href="tel:+49815127190" style="color:#38715F;font-weight:600;text-decoration:none" style-hover="text-decoration:underline">+49 8151 2719-0</a>, <a data-cta-position="abschluss" data-cta-type="kontakt" href="mailto:info@management-forum.de" style="color:#38715F;font-weight:600;text-decoration:none" style-hover="text-decoration:underline">info@management-forum.de</a></p>
       <div data-share-row="" style="display:flex;flex-direction:column;gap:12px;margin-top:12px;padding-top:24px;border-top:1px solid rgba(42,54,62,.12)">
         <p style="font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#38715F;line-height:1.3">Konferenz weiterempfehlen</p>
         <div role="group" aria-label="Seite teilen" style="display:flex;flex-wrap:wrap;gap:10px">
@@ -752,7 +752,7 @@
         </details>
         <details style="background:#fff;border-radius:16px;padding:0 24px">
           <summary style="display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:16px 0;font-size:1.0625rem;font-weight:700;line-height:1.4">Wen kann ich ansprechen?<svg width="16" height="16" aria-hidden="true" fill="none" stroke="#299871" style="display:block;flex:none;transition:transform .3s;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round"><path d="M3 6l5 5 5-5"></path></svg></summary>
-          <p data-faq-answer="" style="padding:0 0 20px;font-size:1rem;line-height:1.6;max-width:70ch">Konzeption: Elke Wiedmaier, <a href="tel:+498151271910" style="color:#38715F;font-weight:600;text-decoration:none" style-hover="text-decoration:underline">+49 8151 2719-10</a> · Organisation: Angela Leinsle, <a href="tel:+498151271924" style="color:#38715F;font-weight:600;text-decoration:none" style-hover="text-decoration:underline">+49 8151 2719-24</a> · Fragen: Christiane Schraml, <a href="tel:+498151271913" style="color:#38715F;font-weight:600;text-decoration:none" style-hover="text-decoration:underline">+49 8151 2719-13</a> · Aussteller und Partner: Frédérik Marquardt, <a href="tel:+498151271915" style="color:#38715F;font-weight:600;text-decoration:none" style-hover="text-decoration:underline">+49 8151 2719-15</a> · Zentrale: <a href="tel:+49815127190" style="color:#38715F;font-weight:600;text-decoration:none" style-hover="text-decoration:underline">+49 8151 2719-0</a>, <a href="mailto:info@management-forum.de" style="color:#38715F;font-weight:600;text-decoration:none" style-hover="text-decoration:underline">info@management-forum.de</a></p>
+          <p data-faq-answer="" style="padding:0 0 20px;font-size:1rem;line-height:1.6;max-width:70ch">Konzeption: Elke Wiedmaier, <a data-cta-position="faq" data-cta-type="kontakt" href="tel:+498151271910" style="color:#38715F;font-weight:600;text-decoration:none" style-hover="text-decoration:underline">+49 8151 2719-10</a> · Organisation: Angela Leinsle, <a data-cta-position="faq" data-cta-type="kontakt" href="tel:+498151271924" style="color:#38715F;font-weight:600;text-decoration:none" style-hover="text-decoration:underline">+49 8151 2719-24</a> · Fragen: Christiane Schraml, <a data-cta-position="faq" data-cta-type="kontakt" href="tel:+498151271913" style="color:#38715F;font-weight:600;text-decoration:none" style-hover="text-decoration:underline">+49 8151 2719-13</a> · Aussteller und Partner: Frédérik Marquardt, <a data-cta-position="faq" data-cta-type="kontakt" href="tel:+498151271915" style="color:#38715F;font-weight:600;text-decoration:none" style-hover="text-decoration:underline">+49 8151 2719-15</a> · Zentrale: <a data-cta-position="faq" data-cta-type="kontakt" href="tel:+49815127190" style="color:#38715F;font-weight:600;text-decoration:none" style-hover="text-decoration:underline">+49 8151 2719-0</a>, <a data-cta-position="faq" data-cta-type="kontakt" href="mailto:info@management-forum.de" style="color:#38715F;font-weight:600;text-decoration:none" style-hover="text-decoration:underline">info@management-forum.de</a></p>
         </details>
       </div>
     </div>
@@ -768,7 +768,7 @@
         <h3 style="font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.3">Aussteller und Partner</h3>
         <div style="display:flex;align-items:flex-start;gap:14px">
           <img loading="lazy" decoding="async" src="assets/portraits/frederik-marquardt.jpg" width="200" height="200" alt="Porträt Frédérik Marquardt" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none">
-          <p style="font-size:1rem;line-height:1.6;min-width:0;overflow-wrap:break-word"><strong>Frédérik Marquardt</strong>, Geschäftsführer<br><a href="tel:+498151271915" style="color:#2A363E;text-decoration:none" style-hover="text-decoration:underline">+49 8151 2719-15</a><br><a href="mailto:frederik.marquardt@management-forum.de" style="color:#2A363E;text-decoration:none" style-hover="text-decoration:underline">frederik.marquardt@management-forum.de</a></p>
+          <p style="font-size:1rem;line-height:1.6;min-width:0;overflow-wrap:break-word"><strong>Frédérik Marquardt</strong>, Geschäftsführer<br><a data-cta-position="footer" data-cta-type="kontakt" href="tel:+498151271915" style="color:#2A363E;text-decoration:none" style-hover="text-decoration:underline">+49 8151 2719-15</a><br><a data-cta-position="footer" data-cta-type="kontakt" href="mailto:frederik.marquardt@management-forum.de" style="color:#2A363E;text-decoration:none" style-hover="text-decoration:underline">frederik.marquardt@management-forum.de</a></p>
         </div>
       </div>
       <div style="display:flex;flex-direction:column;gap:14px">
@@ -777,7 +777,7 @@
       </div>
       <div style="display:flex;flex-direction:column;gap:14px">
         <h3 style="font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.3">Kontakt</h3>
-        <p style="font-size:1rem;line-height:1.6;overflow-wrap:anywhere">Hotline <a href="tel:+49815127190" style="color:#2A363E;text-decoration:none" style-hover="text-decoration:underline">+49 8151 2719-0</a><br><a href="mailto:info@management-forum.de" style="color:#2A363E;text-decoration:none" style-hover="text-decoration:underline">info@management-forum.de</a><br><a href="https://www.management-forum.de" target="_blank" rel="noopener" aria-label="www.management-forum.de (öffnet in neuem Tab)" style="color:#2A363E;text-decoration:none" style-hover="text-decoration:underline">www.management-forum.de</a></p>
+        <p style="font-size:1rem;line-height:1.6;overflow-wrap:anywhere">Hotline <a data-cta-position="footer" data-cta-type="kontakt" href="tel:+49815127190" style="color:#2A363E;text-decoration:none" style-hover="text-decoration:underline">+49 8151 2719-0</a><br><a data-cta-position="footer" data-cta-type="kontakt" href="mailto:info@management-forum.de" style="color:#2A363E;text-decoration:none" style-hover="text-decoration:underline">info@management-forum.de</a><br><a href="https://www.management-forum.de" target="_blank" rel="noopener" aria-label="www.management-forum.de (öffnet in neuem Tab)" style="color:#2A363E;text-decoration:none" style-hover="text-decoration:underline">www.management-forum.de</a></p>
       </div>
     </div>
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:48px;padding-top:24px;border-top:1px solid rgba(42,54,62,.25);font-size:.875rem">
@@ -790,7 +790,7 @@
 </footer>
 <div data-mobile-cta="" style="position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 -8px 24px rgba(42,54,62,.12);display:flex;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .45s cubic-bezier(.2,.7,.2,1)">
   <span style="display:flex;flex-direction:column;gap:2px;min-width:0;font-size:.8125rem;line-height:1.3"><strong style="font-size:.9375rem">18.–19. Feb. 2027</strong>Bad Aibling</span>
-  <a href="https://www.management-forum.de/anmelden/einfach-bauen-1987/" data-cta-id="mobile_sticky" onClick="{{ trackCta }}" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:10px;background:linear-gradient(90deg,#38715F,#299871);color:#fff;font-size:17px;font-weight:700;text-decoration:none;white-space:nowrap;flex:none">Jetzt anmelden<svg width="18" height="12" aria-hidden="true" style="display:block;flex:none"><path d="M0 0l9.5 6L0 12z" fill="#DBEFE8"></path><path d="M7 0l9.5 6L7 12z" fill="#fff"></path></svg></a>
+  <a href="https://www.management-forum.de/anmelden/einfach-bauen-1987/" data-cta-position="mobile_sticky" data-cta-type="anmelden" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:10px;background:linear-gradient(90deg,#38715F,#299871);color:#fff;font-size:17px;font-weight:700;text-decoration:none;white-space:nowrap;flex:none">Jetzt anmelden<svg width="18" height="12" aria-hidden="true" style="display:block;flex:none"><path d="M0 0l9.5 6L0 12z" fill="#DBEFE8"></path><path d="M7 0l9.5 6L7 12z" fill="#fff"></path></svg></a>
 </div>
 <sc-if value="{{ showCookies }}" hint-placeholder-val="{{ false }}">
   <div role="dialog" aria-label="Cookie-Einstellungen" style="position:fixed;left:16px;right:16px;bottom:16px;z-index:90;max-width:420px;padding:20px 22px;border-radius:14px;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 12px 40px rgba(18,72,104,.22);color:#2A363E;font-size:.875rem;line-height:1.5;display:flex;flex-direction:column;gap:14px">
@@ -1418,7 +1418,6 @@ class Component extends DCLogic {
     if (this.themenIO) this.themenIO.disconnect();
     if (this.wheelOn) window.removeEventListener('wheel', this.onThemenWheel, { passive: false });
     if(this._cardEq)window.removeEventListener('resize',this._cardEq);
-    document.removeEventListener('click', this.onLpClick, true);
     window.removeEventListener('scroll', this.onLpScroll);
     clearInterval(this.lpTimer);
     if (this.io) this.io.disconnect();
@@ -1583,40 +1582,8 @@ class Component extends DCLogic {
       if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, done); else done();
     }
   };
-  lpEb = (name, params) => {
-    (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: 'lp_eb_' + name, lp_id: 'LP_EinfachBauen' }, params || {}));
-  };
-  ctaMap = { header: 'cta_anmelden_header', hero: 'cta_anmelden_hero', besichtigungen: 'cta_anmelden_besichtigungen', programm: 'cta_anmelden_programm', preis_oeffentlich_945: 'cta_anmelden_preis_oeffentlich', preis_regulaer_1495: 'cta_anmelden_preis_regulaer', abschluss: 'cta_anmelden_abschluss', mobile_sticky: 'cta_anmelden_mobilesticky', pdf_hero: 'pdf_hero', pdf_programm: 'pdf_programm' };
-  kontaktMap = { '498151271910': 'Wiedmaier', 'elke.wiedmaier@management-forum.de': 'Wiedmaier', '498151271924': 'Leinsle', '498151271913': 'Schraml', '498151271915': 'Marquardt', 'frederik.marquardt@management-forum.de': 'Marquardt', '49815127190': 'Hotline', 'info@management-forum.de': 'Hotline', '498061389990': null };
-  trackCta = (e) => {
-    const a = e.currentTarget, id = a.dataset.ctaId, ev = this.ctaMap[id];
-    if (!ev) return;
-    const p = { cta_position: id, click_text: (a.textContent || '').trim().slice(0, 100), click_url: a.href };
-    if (id.indexOf('pdf_') === 0) p.file_name = a.pathname.split('/').pop();
-    // Same-tab navigation: wait for GTM to send the tags (max 1.5 s), then follow the link
-    const sameTab = a.target !== '_blank' && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0 && /^https?:/.test(a.href);
-    if (sameTab && window.google_tag_manager) {
-      e.preventDefault();
-      let done = false; const go = () => { if (done) return; done = true; window.location.href = a.href; };
-      p.eventCallback = go; p.eventTimeout = 1500; setTimeout(go, 1800);
-    }
-    this.lpEb(ev, p);
-  };
-  onLpClick = (e) => {
-    const t = e.target && e.target.closest ? e.target : e.target && e.target.parentElement;
-    if (!t) return;
-    const a = t.closest('a[href^="tel:"],a[href^="mailto:"]');
-    if (a) {
-      const raw = a.getAttribute('href'), tel = raw.indexOf('tel:') === 0;
-      const key = tel ? raw.replace(/\D/g, '') : raw.slice(7).split('?')[0].toLowerCase();
-      const person = key in this.kontaktMap ? this.kontaktMap[key] : 'Sonstige';
-      if (!person) return;
-      const sec = a.closest('section,footer,header');
-      this.lpEb(tel ? 'klick_telefon' : 'klick_email', { kontakt_person: person, click_location: (sec && sec.id) || 'unbekannt', click_url: raw });
-      return;
-    }
-    const tab = t.closest('[data-tab]');
-    if (tab && tab.getAttribute('aria-selected') === 'false') this.lpEb('programm_tab', { programm_tag: tab.dataset.tab });
+  lpPush = (event, params) => {
+    (window.dataLayer = window.dataLayer || []).push(Object.assign({ event, lp_name: 'einfach_bauen' }, params || {}));
   };
   onLpScroll = () => {
     if (this.lpRaf) return;
@@ -1625,19 +1592,18 @@ class Component extends DCLogic {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (max <= 0 || !this.lpScrollArmed) return;
       const pct = window.scrollY / max * 100;
-      [25, 50, 75, 90].forEach(s => { if (pct >= s && !this.lpScrollDone[s]) { this.lpScrollDone[s] = true; this.lpEb('scroll_' + s, { scroll_schwelle: s }); } });
+      [25, 50, 75, 90].forEach(s => { if (pct >= s && !this.lpScrollDone[s]) { this.lpScrollDone[s] = true; this.lpPush('lp_scroll', { percent: s }); } });
     });
   };
   initLpSen() {
     this.lpScrollDone = {}; this.lpActive = 0; this.lpScrollArmed = !location.hash;
-    document.addEventListener('click', this.onLpClick, true);
     window.addEventListener('scroll', this.onLpScroll, { passive: true });
     this.lpTimer = setInterval(() => {
       if (document.visibilityState !== 'visible') return;
       this.lpActive++;
-      if (this.lpActive === 30) this.lpEb('engagement_30sek');
-      if (this.lpActive === 60) this.lpEb('engagement_60sek');
-      if (this.lpActive === 120) { this.lpEb('engagement_2min'); clearInterval(this.lpTimer); }
+      if (this.lpActive === 30) this.lpPush('lp_engagement', { seconds: 30 });
+      if (this.lpActive === 60) this.lpPush('lp_engagement', { seconds: 60 });
+      if (this.lpActive === 120) { this.lpPush('lp_engagement', { seconds: 120 }); clearInterval(this.lpTimer); }
     }, 1000);
   }
   renderVals() {
@@ -1647,7 +1613,6 @@ class Component extends DCLogic {
     const sp = s => ({ ...s, src: s.img || '', hasPortrait: !!s.img, noPortrait: !s.img, ph: '[PORTRÄT ' + s.name.toUpperCase() + ']', hasLink: !!s.link, isLinkedin: s.type === 'linkedin', isWebsite: s.type === 'website', aria: (s.type === 'linkedin' ? 'LinkedIn-Profil von ' : 'Website von ') + s.name + ' (öffnet in neuem Tab)' });
     return {
       b1Ref: this.b1Ref,
-      trackCta: this.trackCta,
       showCookies: !this.state.consent || this.state.cookiesOpen,
       openCookies: () => this.setState({ cookiesOpen: true }),
       acceptCookies: () => this.setConsent('granted'),
