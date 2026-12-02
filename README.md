@@ -45,7 +45,18 @@ ProxyPassReverse /fachkonferenz-einfach-bauen/ https://<projekt>.vercel.app/fach
 - Details: `LP_einfach_bauen_GTM_Tracking-Plan.xlsx`.
 
 ## Sprungmarken (Google-Ads-Sitelinks)
-#themen · #besichtigungen · #fuer-wen · #programm · #referentinnen · #preise / #teilnahme · #anreise · #faq · #anmeldung
+Basis: https://www.management-forum.de/fachkonferenz-einfach-bauen/
+
+| Sitelink | URL-Endung | Abschnitt |
+|---|---|---|
+| Themen | #themen | Themenkarten |
+| Besichtigungen | #besichtigungen | Forschungshäuser Bad Aibling |
+| Für wen | #fuerwen | Zielgruppen (auch #fuer-wen) |
+| Programm | #programm | Programm Tag 1 und 2 |
+| Referenten | #referenten | Referent:innen (auch #referentinnen) |
+| Teilnahme/Preise | #preise | Preise (auch #teilnahme) |
+
+Weitere: #anreise · #faq · #anmeldung. Sitelink-URLs ohne UTM-Parameter (Google Ads hängt die gclid automatisch an).
 
 ## Assets
 - Hero-Video `einfach-bauen-hero-zeitraffer.mp4` (1920×1080, 3,2 MB, ohne Ton, Faststart), Standbild für Smartphones `einfach-bauen-hero-standbild-1200.webp`.
